@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简历</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft Yahei", sans-serif;
+}
+html, body {
+    height: 100%;
+    width: 100%;
+    background-color: #fff;
+}
+.resume-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.resume-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px;
+    background-color: #fff;
+    border: 1px solid #d9a8b9;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.title-bar {
+    width: 100%;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    padding: 25px 0;
+    border-bottom: 1px solid #d9a8b9;
+    background-color: #fff;
+}
+.resume-header {
+    display: flex;
+    width: 100%;
+}
+.info-left {
+    width: 80%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.info-item {
+    display: flex;
+    border-bottom: 1px solid #d9a8b9;
+    border-right: 1px solid #d9a8b9;
+    height: 60px;
+    align-items: center;
+}
+.info-label {
+    width: 46%;
+    background-color: #f8d7e3;
+    padding: 0 10px;
+    font-weight: bold;
+    text-align: center;
+    border-right: 1px solid #d9a8b9;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.info-value {
+    width: 65%;
+    padding: 0 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+}
+.photo-right {
+    width: 20%;
+    border-left: 1px solid #d9a8b9;
+    background-color: #f8d7e3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #d9a8b9;
+}
+.photo-wrapper {
+    position: relative;
+    width: 160px;
+    height: 200px;
+    overflow: hidden;
+}
+.photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: rgba(0,0,0,0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 30px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+.photo-wrapper:hover img {
+    opacity: 0.5;
+}
+.photo-wrapper:hover .play-btn {
+    opacity: 1;
+}
+.photo-label {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 18px;
+    white-space: nowrap;
+}
+.resume-body {
+    width: 100%;
+}
+.body-item {
+    display: flex;
+    border-bottom: 1px solid #d9a8b9;
+    align-items: stretch;
+}
+.body-label {
+    width: 12.22%;
+    background-color: #f8d7e3;
+    padding: 15px 10px;
+    font-weight: bold;
+    text-align: center;
+    border-right: 1px solid #d9a8b9;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.body-value {
+    flex: 1;
+    padding: 15px 20px;
+    line-height: 1.6;
+    background-color: #fff;
+    white-space: normal;
+    display: flex;
+    align-items: center;
+}
+
+.fixed-ad {
+    position: fixed;
+    top: 50px;
+    right: 30px;
+    width: 200px;
+    height: 300px;
+    background-color: #fff;
+    border: 2px solid #ff6b6b;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+.ad-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+}
+.ad-content {
+    text-align: center;
+    padding: 0 15px;
+    line-height: 1.5;
+}
+.ad-close {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #666;
+}
+</style>
+</head>
+<body>
+<div class="resume-container">
+<div class="resume-content">
+<div class="title-bar">个人简历</div>
+<div class="resume-header">
+<div class="info-left">
+<div class="info-item">
+<div class="info-label">姓名</div>
+<div class="info-value">韩家琪</div>
+</div>
+<div class="info-item">
+<div class="info-label">性别</div>
+<div class="info-value">女</div>
+</div>
+<div class="info-item">
+<div class="info-label">年龄</div>
+<div class="info-value">20</div>
+</div>
+<div class="info-item">
+<div class="info-label">📍籍贯</div>
+<div class="info-value">山东省泰安市</div>
+</div>
+<div class="info-item">
+<div class="info-label">📞联系电话</div>
+<div class="info-value">15153823392</div>
+</div>
+<div class="info-item">
+<div class="info-label">📧电子邮箱</div>
+<div class="info-value">3534816910</div>
+</div>
+<div class="info-item">
+<div class="info-label">🎓学历</div>
+<div class="info-value">本科（大二）</div>
+</div>
+<div class="info-item">
+<div class="info-label">❤️健康状况</div>
+<div class="info-value">良好</div>
+</div>
+<div class="info-item">
+<div class="info-label">💍婚姻状况</div>
+<div class="info-value">未婚</div>
+</div>
+<div class="info-item">
+<div class="info-label">💼求职意向</div>
+<div class="info-value">前端开发设计</div>
+</div>
+<div class="info-item">
+<div class="info-label">💻专业</div>
+<div class="info-value">计算机科学与技术</div>
+</div>
+<div class="info-item">
+<div class="info-label">🏫毕业院校</div>
+<div class="info-value">烟台理工学院</div>
+</div>
+</div>
+<div class="photo-right">
+<div class="photo-wrapper">
+<img src="1.jpg" alt="照片">
+<div class="play-btn">▶</div>
+</div>
+<div class="photo-label">照片</div>
+</div>
+</div>
+
+<div class="resume-body">
+<div class="body-item">
+<div class="body-label">技能证书</div>
+<div class="body-value">数字影像处理职业等级证书</div>
+</div>
+<div class="body-item">
+<div class="body-label">个人特长与爱好</div>
+<div class="body-value">熟练使用HTML/CSS/JavaScript进行网页开发，擅长表格布局与样式美化，爱好阅读。</div>
+</div>
+<div class="body-item">
+<div class="body-label">项目经历</div>
+<div class="body-value">完成个人简历表格制作，实现单元格合并、样式美化与云端部署，提升页面美观度与用户体验。</div>
+</div>
+<div class="body-item">
+<div class="body-label">自我评价</div>
+<div class="body-value">
+本人性格开朗稳重，待人真诚热情，有较强的责任心与团队协作意识。在校期间系统学习了计算机科学与技术专业相关知识，能够独立完成网页布局、样式美化与简单交互效果实现。学习态度端正，动手实践能力较强，做事认真严谨，善于发现并解决问题。具备良好的沟通表达能力与学习能力，能够快速接受新知识、新技能。对前端开发与网页设计抱有浓厚兴趣，能够服从安排、吃苦耐劳。未来希望在实践中不断提升专业技能，积累项目经验，努力成为一名合格的前端开发人员，为企业发展贡献自己的力量。
+</div>
+</div>
+</div>
+</div>
+<div class="fixed-ad">
+<div class="ad-close">×</div>
+<div class="ad-title">招聘信息</div>
+<div class="ad-content">
+前端开发实习生<br>
+烟台理工学院专场<br>
+薪资：3k-5k<br>
+要求：熟悉HTML/CSS/JS<br>
+投递邮箱：hr@example.com
+</div>
+</div>
+</div>
+
+<script>
+document.querySelector('.ad-close').onclick = function(){
+  document.querySelector('.fixed-ad').style.display='none'
+}
+</script>
+</body>
+</html>
